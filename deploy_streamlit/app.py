@@ -1,14 +1,14 @@
+from pathlib import Path
 import json
 import joblib
-import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Prediksi Niat Beli Pengunjung", page_icon="🛒", layout="wide")
+BASE_DIR = Path(__file__).resolve().parent
 
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("model.pkl")
-    with open("metadata.json") as f:
+    model = joblib.load(BASE_DIR / "model.pkl")
+    with open(BASE_DIR / "metadata.json", "r", encoding="utf-8") as f:
         meta = json.load(f)
     return model, meta
 
